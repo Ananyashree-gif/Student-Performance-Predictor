@@ -4,9 +4,10 @@ interface SliderProps {
   min?: number;
   max?: number;
   step?: number;
+  className?: string;
 }
 
-export function Slider({ value, onValueChange, min = 0, max = 100, step = 1 }: SliderProps) {
+export function Slider({ value, onValueChange, min = 0, max = 100, step = 1, className = "" }: SliderProps) {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     onValueChange([Number(e.target.value)]);
   };
@@ -19,7 +20,7 @@ export function Slider({ value, onValueChange, min = 0, max = 100, step = 1 }: S
       step={step}
       value={value[0]}
       onChange={handleChange}
-      className="w-full"
+      className={`w-full ${className}`}
     />
   );
 }

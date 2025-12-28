@@ -23,8 +23,11 @@ export function PredictionForm({ onPredict }: PredictionFormProps) {
     pastGrades: 70,
   });
 
+  const [isLoading, setIsLoading] = useState(false);
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    setIsLoading(true);
     
     // Simulated ML prediction (weighted formula)
     const predictedGPA = Math.min(4.0, Math.max(0,
@@ -35,6 +38,7 @@ export function PredictionForm({ onPredict }: PredictionFormProps) {
     ));
     
     onPredict(formData, Number(predictedGPA.toFixed(2)));
+    setIsLoading(false);
   };
 
   return (
@@ -120,11 +124,12 @@ export function PredictionForm({ onPredict }: PredictionFormProps) {
       </div>
 
       <Button 
-        type="submit" 
-        className="w-full gradient-accent text-accent-foreground font-semibold py-6 text-base hover:opacity-90 transition-opacity shadow-glow"
+        type="submit"
+        disabled={isLoading}
+        className="w-full gradient-accent text-accent-foreground font-semibold py-6 text-base hover:opacity-90 transition-all duration-100 shadow-lg active:translate-y-1 active:shadow-sm disabled:opacity-60 disabled:cursor-not-allowed"
       >
         <Calculator className="mr-2 h-5 w-5" />
-        Predict GPA
+        {isLoading ? "Predicting…" : "Predict GPA"}
       </Button>
     </form>
   );
